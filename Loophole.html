@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loophole</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M6 26l52 26M4 40h56M6 56l52-28M24 14L14 4M40 14L50 4' stroke='%231d1a16' stroke-width='4' stroke-linecap='round'/><ellipse cx='32' cy='40' rx='19' ry='21' fill='%23e4442b' stroke='%231d1a16' stroke-width='4'/><ellipse cx='32' cy='23' rx='17' ry='13' fill='%23fff3d6' stroke='%231d1a16' stroke-width='4'/><circle cx='26' cy='22' r='4'/><circle cx='38' cy='22' r='4'/></svg>">
+<meta name="claude:search" content="A maths learning app where you break rules that sound true, then patch them with conditions while a bug hunts for loopholes. Has four worlds of levels, a daily rule, XP, streaks, badges and a rule maker. A counterexample and inequality game.">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3bd45;--card:#fff3d6;--ink:#1d1a16;--soft:#4a3710;--line:#a87a1c;--blue:#1f55a5;--on:#fff3d6;--sun:#e4442b;--yes:#0d5c3a;--no:#9e1b12;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c2a33;--card:#2a3b46;--ink:#fbeecb;--soft:#d3c49d;--line:#647a86;--blue:#86b8ff;--on:#14202a;--sun:#f3bd45;--yes:#76e0a2;--no:#ff9380;color-scheme:dark}}:root[data-theme=dark]{--bg:#1c2a33;--card:#2a3b46;--ink:#fbeecb;--soft:#d3c49d;--line:#647a86;--blue:#86b8ff;--on:#14202a;--sun:#f3bd45;--yes:#76e0a2;--no:#ff9380;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg) radial-gradient(#0000001c 1.5px,#0000 2px) 0 0/11px 11px;color:var(--ink);font:20px/1.4 "IM Fell English",cursive;overflow-x:hidden}
+main{max-width:42rem;margin:auto;padding:1rem 1rem 7rem}h1,h2,h3{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.15;margin:.5rem 0}
+h1{font-size:clamp(3rem,15vw,5.5rem);text-align:center;color:var(--card);-webkit-text-stroke:2px #1d1a16;text-shadow:5px 5px 0 #e4442b}h1 span{display:inline-block;animation:hop 2s infinite}h1 span:nth-child(even){animation-delay:.25s}
+h2{font-size:1.7rem}h3{font-size:1.5rem;text-align:center;margin-top:2rem}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:.45rem 1rem;min-height:3.1rem}
+button{cursor:pointer;box-shadow:4px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}button:hover{transform:rotate(-2deg) scale(1.04)}button:active{transform:translate(4px,5px);box-shadow:none}button:disabled{opacity:.5}
+.go{background:var(--blue);color:var(--on)}input{width:6rem}:focus-visible{outline:4px dashed var(--blue);outline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:1rem 0}.soft{color:var(--soft)}[hidden]{display:none!important}
+.bar{height:22px;background:var(--card);border:3px solid var(--ink);border-radius:30px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#e4442b 0 10px,#b92f1b 10px 20px);transition:width 1s cubic-bezier(.3,1.5,.5,1)}
+.stats{display:flex;justify-content:space-around;margin:1rem 0;text-align:center}.stats b{display:block;font:2.4rem Rye,serif}
+svg{width:100%;display:block;overflow:visible}svg text{fill:var(--soft);font-size:25px}#line{cursor:crosshair;touch-action:manipulation}
+.new{animation:drop .6s cubic-bezier(.3,1.8,.5,1)}#say{font-size:1.45rem;min-height:4rem}#stars{font-size:3.4rem;color:var(--no)}#stars span{display:inline-block}
+.ink path,.ink ellipse,.ink circle,.ink rect{stroke:#1d1a16;stroke-width:4;stroke-linecap:round}.ink path{fill:none}.nib{filter:url(#boil) drop-shadow(0 0 2px #fff3d6)}
+.leg{animation:kick .35s ease-in-out infinite alternate}.ant{animation:wag .7s ease-in-out infinite alternate}.blink{animation:blink 3.5s infinite;transform-box:fill-box;transform-origin:center}
+#nib{cursor:pointer;transform-box:fill-box;transform-origin:center}.bob{animation:hop 1.2s ease-in-out infinite}.spin{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}.drift{animation:drift 14s ease-in-out infinite alternate}
+#buddy{width:8.5rem;margin:0 auto}.trail{position:relative}.trail>svg:first-child{position:absolute;inset:0;height:100%}.trail>svg:first-child path{fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:2 14;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:march 1s linear infinite}
+.stone{position:absolute;width:80px;height:76px;margin:-38px 0 0 -40px;padding:0;font:1.5rem/1 Rye,serif}.stone small{display:block;font-size:.95rem}.stone.done{background:#e4442b;color:#fff3d6}.here{position:absolute;width:80px!important;margin:-40px 0 0 -40px;animation:hop 1s infinite}
+#cells{display:flex;height:7rem;border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--card);touch-action:none;cursor:pointer;user-select:none;box-shadow:5px 6px 0 var(--ink)}
+#cells i{flex:1;transition:background .15s}#cells i:nth-child(odd){border-inline:1px solid var(--line)}#cells i:nth-child(17){border-inline:2px solid var(--ink)}#cells i.on{background:var(--blue);animation:squash .3s}
+#ticks{display:flex;justify-content:space-between}#words{font-size:1.6rem}#attack{width:100%;font:1.5rem Rye,serif;min-height:4.2rem;background:#e4442b;color:#fff3d6}
+#tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:4px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#tabs a{flex:1;text-align:center;padding:1rem 0;color:var(--ink);text-decoration:none;font:1rem Rye,serif;z-index:1}
+#pill{position:absolute;top:8px;left:0;width:20%;height:46px;background:#f3bd4599;border-radius:50% 40% 55% 45%;transition:left .5s cubic-bezier(.3,1.8,.5,1)}
+.conf{position:fixed;width:12px;height:12px;top:35%;left:50%;pointer-events:none;z-index:9;border:2px solid #1d1a16}
+#stamp{position:fixed;top:35%;left:50%;translate:-50% -50%;font:3.5rem Rye,serif;color:#fff3d6;background:#e4442b;border:6px double #fff3d6;padding:.2em .6em;z-index:10;pointer-events:none;opacity:0}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}@keyframes hop{50%{translate:0 -9px}}@keyframes kick{to{transform:rotate(9deg)}}@keyframes wag{to{transform:translateY(5px) scaleX(1.12)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes spin{to{rotate:360deg}}@keyframes drift{to{translate:90px 0}}@keyframes march{to{stroke-dashoffset:-16}}@keyframes squash{50%{transform:scaleY(.82)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.32;mix-blend-mode:multiply;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body::after{mix-blend-mode:screen;opacity:.1}}:root[data-theme=dark] body::after{mix-blend-mode:screen;opacity:.1}
+button,#poster{position:relative;isolation:isolate}button,.go,.stone.done,#attack{background:none;border:0;box-shadow:none}
+button::before,#poster::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,var(--card));border:3px solid var(--ink);border-radius:8px 14px 9px 12px;box-shadow:5px 6px 0 var(--ink);filter:url(#rough)}
+.go{--fill:var(--blue)}#attack,.stone.done{--fill:#e4442b}.stone::before{border-radius:50%}button:active::before{box-shadow:0 0 0 var(--ink)}
+#line,#graph,#cells,.scene,.deco,.bar,#stamp{filter:url(#rough)}#cells i.on{background:repeating-linear-gradient(45deg,var(--blue) 0 5px,#153f7c 5px 8px)}
+#pill{top:6px;height:50px;background:none;border:3px solid var(--no);border-radius:48% 52% 45% 55%;filter:url(#rough)}
+#poster{margin:2rem .5rem;padding:1rem;text-align:center;transform-origin:top center;animation:sway 5s ease-in-out infinite alternate}#poster h2{font-size:3rem}#poster::before{box-shadow:7px 8px 0 #0004}
+#poster::after{content:"";position:absolute;top:10px;left:14px;right:14px;height:12px;background:radial-gradient(circle 6px at 6px 6px,#1d1a16 90%,#0000) left/12px 12px no-repeat,radial-gradient(circle 6px at 6px 6px,#1d1a16 90%,#0000) right/12px 12px no-repeat}
+.deco{position:absolute;width:66px!important;margin:-26px 0 0 -33px}@keyframes sway{from{rotate:-1.4deg}to{rotate:1.4deg}}
+#jarful{display:flex;flex-wrap:wrap;justify-content:center;align-content:end;gap:4px;min-height:9rem;padding:1rem;border:4px solid var(--ink);border-radius:20px 20px 70px 70px;background:#cfeaf255}#jarful svg{width:68px;cursor:pointer;animation:hop 1.4s infinite}html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:21;opacity:.55;mix-blend-mode:multiply;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='c' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' stitchTiles='stitch'/><feDiffuseLighting lighting-color='white' surfaceScale='16'><feDistantLight azimuth='45' elevation='60'/></feDiffuseLighting></filter><rect width='700' height='700' filter='url(%23c)'/></svg>")}@media(prefers-color-scheme:dark){:root:not([data-theme=light])::after{mix-blend-mode:screen;opacity:.08}}:root[data-theme=dark]::after{mix-blend-mode:screen;opacity:.08}.ball{position:fixed;left:45%;top:65%;width:80px;height:76px;z-index:12;pointer-events:none;background:conic-gradient(from 20deg,#fff3d6,#c9b78a,#fff8e8,#d6c497,#fff3d6,#bfae84,#fff3d6);clip-path:polygon(12% 18%,40% 2%,66% 12%,92% 8%,88% 40%,100% 64%,74% 82%,62% 100%,34% 88%,6% 80%,14% 54%,0 36%)}</style></head><body><main>
+<section id="home"><h1 id="logo">Loophole</h1><p class="soft">A bug hides in every rule that is only nearly true.</p>
+<svg class="scene" viewBox="0 0 400 250" aria-label="Nib the bug in a garden"><circle class="spin" cx="335" cy="50" r="36" fill="none" stroke="#e4442b" stroke-width="16" stroke-dasharray="6 12.8"/><circle cx="335" cy="50" r="24" fill="#fff3d6" stroke="#1d1a16" stroke-width="3"/><g class="drift" style="animation-delay:-0s"><path transform="translate(20 25)" d="M0 20q0-18 20-14q8-20 30-8q22-4 20 18q0 10-12 10H10Q0 26 0 20Z" fill="#fff3d6" stroke="#1d1a16" stroke-width="3"/></g><g class="drift" style="animation-delay:-8s"><path transform="translate(150 55)" d="M0 20q0-18 20-14q8-20 30-8q22-4 20 18q0 10-12 10H10Q0 26 0 20Z" fill="#fff3d6" stroke="#1d1a16" stroke-width="3"/></g><path d="M0 190Q90 100 210 180T400 150V250H0Z" fill="#2e8a68" stroke="#1d1a16" stroke-width="4"/><path d="M0 190Q90 100 210 180T400 150V250H0Z" fill="url(#hatch)" opacity=".6"/><path d="M0 222Q120 185 250 222T400 210V250H0Z" fill="#1d6349" stroke="#1d1a16" stroke-width="4"/><path d="M0 222Q120 185 250 222T400 210V250H0Z" fill="url(#hatch)" opacity=".6"/><g class="bob" style="animation-delay:-0.8333333333333334s"><path d="M40 205v28" stroke="#1d1a16" stroke-width="4"/><circle cx="40" cy="205" r="11" fill="#fff3d6" stroke="#e4442b" stroke-width="7" stroke-dasharray="6 3"/></g><g class="bob" style="animation-delay:-1.0s"><path d="M90 220v28" stroke="#1d1a16" stroke-width="4"/><circle cx="90" cy="220" r="11" fill="#fff3d6" stroke="#e4442b" stroke-width="7" stroke-dasharray="6 3"/></g><g class="bob" style="animation-delay:-0.3333333333333333s"><path d="M345 198v28" stroke="#1d1a16" stroke-width="4"/><circle cx="345" cy="198" r="11" fill="#fff3d6" stroke="#e4442b" stroke-width="7" stroke-dasharray="6 3"/></g><g transform="translate(200 155)"><g class="bob"><g id="nib" class="nib" role="button" aria-label="Poke Nib"></g></g></g></svg><p id="quip"><b>I’m Nib. I live in loopholes. Bet you can’t keep me out.</b></p><div class="row"><button class="go" id="cont">Play next rule</button><button id="daily">Daily rule, +30 XP</button></div><div id="poster"><h2>Wanted</h2><p>Nib, the loophole bug. Caught <b id="count"></b> times.</p><p>Your hunter level is <b id="lv"></b>. Days in a row: <b id="streak"></b>.</p><div class="bar"><i id="xpbar"></i></div><p id="xpt"></p></div></section>
+<section id="levels" hidden></section>
+<section id="play" hidden><p class="soft" id="where"></p><svg id="buddy" viewBox="-70 -80 140 145" aria-hidden="true"></svg><h2 id="title"></h2><p class="soft" id="formula" style="font-size:1.5rem"></p>
+<svg id="line" viewBox="0 0 660 120" role="img" aria-label="Number line from minus 10 to 10. Tap to test a number."></svg>
+<p class="soft">Tap the line to test a number, or type one.</p>
+<form id="test" class="row"><label for="try">n =</label><input id="try" autocomplete="off"><button>Test</button><button type="button" id="help">Hint</button></form>
+<svg id="graph" viewBox="0 0 660 300" style="display:none" role="img" aria-label="Graph of both sides of the rule"></svg><p id="key" class="soft"></p><div id="stars" aria-live="polite"></div><p id="say" aria-live="polite"></p><p class="soft" id="log"></p>
+<form id="patch" hidden><p><b>Build a cage around every number where the rule is true.</b></p><div id="pad"><p class="soft">Drag to paint. Drag again to erase. Tap a lined strip for an exact whole number.</p><div id="cells"></div><div id="ticks"><span>← −8</span><span>−4</span><span>0</span><span>4</span><span>8 →</span></div></div><div id="typed"><div id="parts"></div><div class="row"><button type="button" id="add">Add a part</button><button type="button" id="drop">Remove last</button></div></div><p id="words" class="soft"></p><button class="go" id="attack">Release the bug</button></form>
+<div class="row"><button class="go" id="next" hidden>Next rule</button></div>
+<p class="soft"><small>Blue shading is your patch. The bug checks −10 to 10 in quarter steps and right beside your numbers. Passing is strong evidence, not a proof.</small></p></section>
+<section id="modes" hidden><h2>Modes</h2><h3>Endless</h3><p class="soft">A fresh rule every time. They never run out.</p><button class="go" id="endless">Play endless</button>
+<h3>Mystery</h3><p class="soft">The rule is hidden. Test numbers, then work out where it holds.</p><button class="go" id="mystery">Solve a mystery</button>
+<h3>Hide and seek</h3><p class="soft">Two players. One hides a cage, the other hunts it down.</p><button class="go" id="seek">Hide a cage</button><h3>Rush</h3><p class="soft">45 seconds. Does the rule hold or break? Best score: <b id="rbest">0</b></p><button class="go" id="rgo">Start rush</button></section>
+<section id="rush" hidden><div class="bar"><i id="time" style="transition:width .2s linear"></i></div><div class="stats"><div><b id="pts">0</b>points</div><div><b id="combo">0</b>combo</div></div><div id="card"><h2 id="rq"></h2><h1 id="rn"></h1></div><div class="row"><button class="go" id="yes">Holds</button><button class="go" id="no">Breaks</button><button id="again" hidden>Play again</button></div><p id="rmsg" aria-live="polite"></p></section>
+<section id="create" hidden><h2>Invent a rule</h2><p class="soft">Use n, numbers, + − * / ^ √ and brackets. Then try to break it, or hand it to a friend.</p>
+<form id="own" class="row"><input id="ol" aria-label="Left side" value="n^2" autocapitalize="off"><select id="oo" aria-label="Comparison"></select><input id="or" aria-label="Right side" value="4" autocapitalize="off"><button class="go">Play my rule</button></form><p id="oops" aria-live="polite"></p></section>
+<section id="me" hidden><h2>Your bug jar</h2><div id="jarful"></div><p id="bugsay" aria-live="polite"></p><h2>Your badges</h2><div id="badges"></div><div class="row"><button id="mute">Sound on or off</button><button id="reset">Reset progress</button></div></section>
+</main><svg style="position:absolute;width:0;height:0"><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#1d1a16" stroke-width="2.5" opacity=".45"/></pattern><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter><filter id="boil"><feTurbulence id="turb" baseFrequency=".035" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg><div id="stamp" aria-hidden="true">Caught!</div><nav id="tabs"><i id="pill"></i><a href="#home">Home</a><a href="#levels">Levels</a><a href="#modes">Modes</a><a href="#create">Invent</a><a href="#me">Me</a></nav>
+<script>
+const $=i=>document.getElementById(i),E=1e-12;
+const OPS={'>':(x,y)=>x>y+E,'≥':(x,y)=>x>=y-E,'<':(x,y)=>x<y-E,'≤':(x,y)=>x<=y+E,'=':(x,y)=>Math.abs(x-y)<E,'≠':(x,y)=>Math.abs(x-y)>=E};
+function parse(src){
+ const s=src.replace(/\s/g,'').replace(/−/g,'-').replace(/sqrt/g,'√'),t=s.match(/\d*\.?\d+|[n+\-*/^()√]/g)||[];
+ if(!s||t.join('')!==s)throw 0;let i=0;
+ const sum=()=>{let f=term();while(t[i]==='+'||t[i]==='-'){const o=t[i++],a=f,b=term();f=o==='+'?n=>a(n)+b(n):n=>a(n)-b(n)}return f};
+ const term=()=>{let f=neg();while(i<t.length&&!['+','-',')','^'].includes(t[i])){const d=t[i]==='/';if(d||t[i]==='*')i++;const a=f,b=neg();f=d?n=>a(n)/b(n):n=>a(n)*b(n)}return f};
+ const neg=()=>{if(t[i]==='-'){i++;const a=neg();return n=>-a(n)}let a=atom();if(t[i]==='^'){i++;const b=neg(),c=a;a=n=>c(n)**b(n)}return a};
+ const atom=()=>{const k=t[i++];if(k==='n')return n=>n;if(k==='√'){const a=atom();return n=>Math.sqrt(a(n))}if(k==='('){const a=sum();if(t[i++]!==')')throw 0;return a}const v=Number(k);if(!Number.isFinite(v))throw 0;return()=>v};
+ const f=sum();if(i<t.length)throw 0;return f}
+const RULES=[
+['Multiplying by 5 makes a number bigger','5n','>','n','Times 5 pushes a number further from zero. For negatives, that means smaller.','Check zero, then below it.'],
+['10 divided by a number is less than 10','10/n','<','10','Dividing by something between 0 and 1 makes things grow. Dividing by 0 has no answer.','Try numbers smaller than 1, including negatives.'],
+['A square root is smaller than its number','√n','<','n','Between 0 and 1 the root is bigger. At 0 and 1 they are equal.','Try a fraction such as 1/4.'],
+['Squaring makes a number bigger','n^2','>','n','From 0 to 1, squaring shrinks or keeps a number.','Look between 0 and 1. You need two parts joined by “or”.'],
+['Doubling beats adding 3','2n','>','n+3','Take n from both sides: it works only when n is more than 3.','Find where the two sides are equal.'],
+['Squaring beats doubling','n^2','>','2n','n² − 2n = n(n − 2), which is positive only outside 0 to 2.','Find the two places where the sides are equal.'],
+['A minus sign in front gives a negative','-n','<','0','−n means “the opposite of n”, so the opposite of a negative is positive.','What is −(−3)?'],
+['Squaring then rooting gets you back','√(n^2)','=','n','A square root is never negative, so you only get n back from 0 up.','Work out the left side for n = −4.'],
+['A number plus 1 over it is at least 2','n+1/n','≥','2','For positive n the smallest total is 2, at n = 1. Negative n gives a total below zero.','Compare a positive number with its negative.'],
+['Boss: cubing makes a number bigger','n^3','>','n','n³ − n = n(n − 1)(n + 1), which is positive on two separate stretches.','You need three parts. The sides are equal at −1, 0 and 1.']];
+
+[['Adding 1 makes a number positive','n+1','>','0'],['Taking a number from 10 leaves less than 10','10-n','<','10'],['Halving makes a number smaller','n/2','<','n'],['A squared number is positive','n^2','>','0'],['Tripling beats adding 8','3n','>','n+8'],['Flipping and doubling makes it smaller','-2n','<','n'],['1 over a number is smaller than the number','1/n','<','n'],['A squared number is more than 9','n^2','>','9'],['A cubed number is positive','n^3','>','0'],['Squaring beats four times take 4','n^2','>','4n-4'],['6 take a number beats the number','6-n','>','n'],['A square beats the number plus 6','n^2','>','n+6'],['A square root is less than 2','√n','<','2'],['Every number is at least 1 away from 3','√((n-3)^2)','≥','1']].forEach(r=>RULES.push(r));
+const WORLDS=[['First cracks',[0,4,6,10,11,12]],['Edges and gaps',[13,14,20,19,18,2]],['Two sides',[3,5,17,21,23,1]],['Boss fights',[15,7,8,22,16,9]]],ORDER=WORLDS.flatMap(w=>w[1]);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const anim=(el,k,o)=>calm?null:el.animate(k,o);
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let S=read('loophole2')||{best:read('loophole')||{},bonus:0,streak:0};
+const save=()=>{try{localStorage.setItem('loophole2',JSON.stringify(S))}catch(e){}};
+const stars=a=>!a?0:a===1?3:a<4?2:1,solved=()=>Object.keys(S.best).length,xp=()=>S.bonus+Object.values(S.best).reduce((t,a)=>t+stars(a)*10,0);
+const today=(d=0)=>new Date(Date.now()-d*864e5).toDateString(),daily=()=>ORDER[Math.floor((Date.now()/6e4-new Date().getTimezoneOffset())/1440)%24];
+let cur,L,R,seen=[],attacks,won,busy,last;
+const num=v=>+v.toFixed(4),GRID=Array.from({length:81},(_,i)=>-10+i/4),X=n=>30+(n+10)*30;
+const value=el=>{const v=parse(el.value)(NaN);if(!(Math.abs(v)<=10))throw 0;return v};
+const truth=n=>cur[6]?cur[6](n):Number.isFinite(L(n))&&Number.isFinite(R(n))&&OPS[cur[2]](L(n),R(n));
+const stagger=(els,gap=60)=>[...els].forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY(30px) scale(.7)'},{opacity:1,transform:'none'}],{duration:450,delay:i*gap,easing:'cubic-bezier(.3,1.6,.5,1)',fill:'backwards'}));
+function show(v){if(!['home','levels','play','modes','rush','create','me'].includes(v))v='home';if(v==='play'&&!cur)return load(next());
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==v);
+ anim($(v),[{clipPath:'circle(0% at 50% 35%)'},{clipPath:'circle(160% at 50% 35%)'}],{duration:600,easing:'ease-in'});
+ $('pill').style.left={home:0,levels:20,play:20,modes:40,rush:40,create:60,me:80}[v]+'%';scrollTo(0,0);
+ if(v==='home')home();if(v==='levels')map();if(v==='me')me();if(v==='modes')$('rbest').textContent=S.rush||0;if(v!=='rush')clearInterval(timer)}
+const go=v=>location.hash===('#'+v)?show(v):location.hash=v;onhashchange=()=>show(location.hash.slice(1));
+const next=()=>RULES[ORDER.find(i=>!S.best[i])??0];
+function home(){const x=xp(),n=solved();$('lv').textContent=1+Math.floor(x/60);$('count').textContent=n+' of 24';
+ $('streak').textContent=S.last===today()||S.last===today(1)?S.streak:0;
+ $('xpt').textContent=`${60-x%60} XP to the next level`;setTimeout(()=>$('xpbar').style.width=x%60/.6+'%',50);
+ stagger($('logo').children,70);stagger(document.querySelectorAll('.stats>div'),120)}
+function map(){const el=$('levels');el.innerHTML='';const nx=next();WORLDS.forEach(([name,ids])=>{const x=k=>50+28*Math.sin(k*1.25),H=ids.length*100;
+ const d=ids.map((_,k)=>k?`S${x(k)} ${k*100+10} ${x(k)} ${k*100+50}`:`M${x(0)} 50`).join(' ');
+ el.insertAdjacentHTML('beforeend',`<h3>${name}</h3><div class="trail" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}"/></svg></div>`);const t=el.lastChild;
+ ids.forEach((i,k)=>{const b=document.createElement('button');b.className='stone'+(S.best[i]?' done':'');b.style.left=x(k)+'%';b.style.top=k*100+50+'px';b.innerHTML=`${ORDER.indexOf(i)+1}<small>${'★'.repeat(stars(S.best[i]))+'☆'.repeat(3-stars(S.best[i]))}</small>`;b.setAttribute('aria-label',RULES[i][0]);b.onclick=()=>load(RULES[i]);t.append(b);
+  if(RULES[i]===nx)t.insertAdjacentHTML('beforeend',`<svg class="nib here" viewBox="-65 -70 130 135" style="left:${x(k)>50?x(k)-30:x(k)+30}%;top:${k*100+50}px">${art('happy')}</svg>`)})});el.querySelectorAll('.trail').forEach(t=>t.querySelectorAll('.stone').forEach((s,k)=>{if(k%2)return;const left=parseFloat(s.style.left)>50?10:90;
+ t.insertAdjacentHTML('beforeend',`<svg class="deco" viewBox="0 0 60 50" style="left:${left}%;top:${k*100+105}px"><g stroke="#1d1a16" stroke-width="3">${k%4?'<path d="M4 46Q10 24 16 44Q22 2 30 44Q38 14 42 44Q50 22 56 46Z" fill="#2e8a68"/>':'<path d="M23 26h14l3 20H20Z" fill="#fff3d6"/><path d="M5 29Q30-16 55 29Z" fill="#e4442b"/><path d="M5 29Q30-16 55 29Z" fill="url(#hatch)"/><circle cx="22" cy="17" r="4" fill="#fff3d6"/><circle cx="38" cy="21" r="3" fill="#fff3d6"/>'}</g></svg>`)}));stagger(el.querySelectorAll('.stone'),40)}
+function me(){const v=Object.values(S.best),B=[['First crack','Solve a rule',solved()>0],['Bug swatter','Solve 10 rules',solved()>9],['Flawless','Three stars on 5 rules',v.filter(a=>a===1).length>4],['Boss beaten','Solve a boss fight',WORLDS[3][1].some(i=>S.best[i])],['Inventor','Patch your own rule',S.own],['Airtight','Solve all 24',solved()>23]];
+ $('badges').innerHTML=B.map(([n,d,got])=>`<p style="opacity:${got?1:.45}"><b>${got?'★':'☆'} ${n}</b><br>${d}</p>`).join('');stagger($('badges').children,90)}
+function say(m,c){buddy(c==='no'?'happy':c==='yes'?'shock':'happy');if(c)beep(c==='yes'?[660,880]:[220,160]);$('say').textContent=m;$('say').style.color='var(--'+(c||'ink')+')';anim($('say'),[{transform:'scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:300})}
+function groups(){if(paint())return[[]];const g=[[]];[...$('parts').children].forEach(d=>{const[j,o]=d.querySelectorAll('select');if(j.value==='or'&&g[0].length)g.push([]);g.at(-1).push({o:o.value,v:value(d.querySelector('input'))})});return g}
+const fits=g=>paint()?n=>on[cell(n)]:n=>g.some(a=>a.every(p=>OPS[p.o](n,p.v)));
+function draw(){let h='',f=null;if(!$('patch').hidden||won)try{f=fits(groups())}catch(e){}
+ if(f)GRID.forEach(n=>{if(f(n))h+=`<rect x="${X(n)-3.75}" y="14" width="7.5" height="72" style="fill:var(--blue);opacity:.3"/>`});
+ h+='<path d="M30 50H630" style="stroke:var(--line);stroke-width:4"/>';
+ for(let n=-10;n<=10;n++)h+=`<path d="M${X(n)} 43v14" style="stroke:var(--line);stroke-width:2"/>`+(n%5?'':`<text x="${X(n)}" y="112" text-anchor="middle">${n}</text>`);
+ (won?GRID:seen).forEach((n,i)=>h+=`<circle class="${won||n===last?'new':''}" style="animation-delay:${won?i*12:0}ms;animation-fill-mode:backwards;fill:var(--${truth(n)?'yes':'no'})" cx="${X(n)}" cy="${truth(n)?32:68}" r="${won?3.5:10}"/>`);
+ $('line').innerHTML=h;last=null;
+ const list=t=>seen.filter(n=>truth(n)===t).map(num).join(', ')||'none yet';$('log').textContent=seen.length?`Holds at: ${list(true)}. Fails at: ${list(false)}.`:''}
+function words(){if(paint()){$('words').textContent='Your cage: '+sentence();return draw()}try{$('words').textContent='Your patch: '+(g=>g.map(a=>{const s=a.map(p=>`n ${p.o} ${num(p.v)}`).join(' and ');return g.length>1&&a.length>1?`(${s})`:s}).join(' or '))(groups())}catch(e){$('words').textContent='Fill in each number.'}draw()}
+function addPart(){const k=$('parts').children.length;if(k>2)return;const d=document.createElement('div');d.className='row';
+ d.innerHTML=`<select aria-label="Join" ${k?'':'hidden'}><option>or</option><option>and</option></select><span>n</span><select aria-label="Comparison"></select><input aria-label="Number" autocomplete="off">`;
+ if(!k)d.firstChild.options[0].value='';Object.keys(OPS).forEach(o=>d.querySelectorAll('select')[1].add(new Option(o)));$('parts').append(d);stagger([d]);words()}
+function load(r){cur=r;L=parse(r[1]);R=parse(r[3]);seen=[];attacks=0;won=busy=false;const i=RULES.indexOf(r);
+ $('where').textContent=i<0?cur[7]||'Your invention':`${WORLDS.find(w=>w[1].includes(i))[0]}, rule ${ORDER.indexOf(i)+1} of 24`;
+ $('title').textContent=r[0];$('formula').textContent=r[6]?'No formula. Work it out from the dots.':`${r[1]} ${r[2]} ${r[3]}`;$('patch').hidden=$('next').hidden=true;$('test').hidden=false;$('attack').disabled=false;
+ $('try').value=$('stars').textContent='';$('parts').innerHTML='';on=Array(33).fill(false);$('pad').hidden=!paint();$('typed').hidden=paint();[...$('cells').children].forEach(c=>c.className='');addPart();$('graph').innerHTML=$('key').textContent='';$('graph').style.display='none';say('Find a number that makes this rule fail.');go('play');draw()}
+function test(n){if(won||busy)return;if(!seen.includes(n))seen.push(n);last=n;const f=v=>Number.isFinite(v)?num(v):'no answer',t=truth(n);
+ if(!t&&$('patch').hidden){$('patch').hidden=false;stagger($('patch').children,90)}
+ say(`n = ${num(n)}: ${cur[6]?'':`left is ${f(L(n))}, right is ${f(R(n))}. `}${t?'It holds.':'Cracked! Now patch it.'}`,t?'yes':'no');draw()}
+function bug(to,done){$('line').scrollIntoView({behavior:calm?'auto':'smooth'});if(calm)return done();const s=document.createElementNS('http://www.w3.org/2000/svg','g');
+ s.innerHTML=`<g transform="scale(.5)">${art('happy')}</g>`;
+ $('line').append(s);const k=[];for(let i=0;i<=8;i++)k.push({transform:`translate(${30+(to-30)*i/8}px,${50+(i%2?-9:0)}px) rotate(${i%2?14:-14}deg)`});
+ s.animate(k,{duration:1100,fill:'forwards'}).onfinish=()=>{s.remove();done()}}
+function party(){if(calm)return;for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.background=['#ffc531','#2747e8','#0b9f63','#ff5c7c'][i%4];document.body.append(c);
+ c.animate([{transform:'none'},{transform:`translate(${(Math.random()-.5)*90}vw,${-Math.random()*35}vh) rotate(${Math.random()*500}deg)`,offset:.35},{transform:`translate(${(Math.random()-.5)*110}vw,75vh) rotate(${Math.random()*1500}deg)`,opacity:0}],{duration:1400+Math.random()*900,easing:'ease-out'}).onfinish=()=>c.remove()}}
+function win(){won=true;const i=RULES.indexOf(cur),was=xp();
+ if(cur[8])S.bonus+=10*stars(attacks);else if(i<0)S.own=1;else{S.best[i]=Math.min(S.best[i]||99,attacks);if(i===daily()&&S.daily!==today()){S.daily=today();S.bonus+=30}}
+ if(S.last!==today()){S.streak=S.last===today(1)?S.streak+1:1;S.last=today()}save();
+ $('patch').hidden=$('test').hidden=true;$('next').hidden=false;
+ $('stars').innerHTML=[1,2,3].map(k=>`<span>${k<=stars(attacks)?'★':'☆'}</span>`).join('');stagger($('stars').children,250);
+ say(`Airtight! ${xp()>was?'+'+(xp()-was)+' XP. ':''}${cur[4]||'Can you explain why your patch works?'}`,'yes');party();beep([523,659,784,1047]);draw();if(!cur[6])graph();caught()}
+$('patch').onsubmit=e=>{e.preventDefault();if(busy)return;let g;try{g=groups()}catch(x){return say('Each part needs a number from −10 to 10.')}
+ const f=fits(g),T=[...GRID];g.flat().forEach(p=>T.push(p.v,p.v-.001,p.v+.001));
+ const size=n=>(Number.isInteger(n)?0:Number.isInteger(n*4)?100:200)+Math.abs(n);T.sort((a,b)=>size(a)-size(b));attacks++;
+ const leak=T.find(n=>f(n)&&!truth(n)),shut=T.find(n=>!f(n)&&truth(n)),hit=leak??shut,rule=cur;
+ busy=true;$('attack').disabled=true;say('The bug is hunting…');draw();
+ bug(hit===undefined?690:X(hit),()=>{if(cur!==rule)return;busy=false;$('attack').disabled=false;if(hit===undefined)return win();
+  if(!seen.includes(hit))seen.push(hit);last=hit;say(leak!==undefined?`Loophole! Your patch lets in n = ${num(hit)}, where the rule fails.`:`Too strict! The rule works at n = ${num(hit)}, but your patch shuts it out.`,'no');draw();
+  toss();anim($('play'),[0,-12,12,-8,8,0].map(x=>({transform:`translateX(${x}px)`})),{duration:400})})};
+$('test').onsubmit=e=>{e.preventDefault();try{test(value($('try')))}catch(x){say('Type a number from −10 to 10, such as -3 or 1/2.')}};
+$('line').onclick=e=>{const b=$('line').getBoundingClientRect(),n=Math.round(((e.clientX-b.left)/b.width*660-30)/30*4-40)/4;test(Math.max(-10,Math.min(10,n)))};
+$('help').onclick=()=>say(cur[5]||'Find where the two sides are equal. Then test one number on each side of that spot.');
+$('parts').oninput=words;$('add').onclick=addPart;$('drop').onclick=()=>{if($('parts').children.length>1){$('parts').lastChild.remove();words()}};
+$('cont').onclick=()=>load(next());$('daily').onclick=()=>load(RULES[daily()]);
+$('next').onclick=()=>{const i=RULES.indexOf(cur);if(cur[8])return load(cur[8]());if(i<0)return go('create');load(RULES[ORDER[(ORDER.indexOf(i)+1)%24]])};
+let armed;$('reset').onclick=()=>{if(!armed){armed=1;return $('reset').textContent='Tap again to erase everything'}S={best:{},bonus:0,streak:0};save();armed=0;$('reset').textContent='Reset progress';me()};
+Object.keys(OPS).forEach(o=>$('oo').add(new Option(o)));
+$('own').onsubmit=e=>{e.preventDefault();const l=$('ol').value,r=$('or').value;try{parse(l);parse(r)}catch(x){return $('oops').textContent='I couldn’t read that. Try something like n^2 or 3n+1.'}
+ $('oops').textContent='';load(['My own rule',l,$('oo').value,r]);if(GRID.every(truth))say('Nothing on the line breaks this one. Invent a riskier rule.','yes')};
+$('logo').innerHTML=[...'Loophole'].map(c=>`<span>${c}</span>`).join('');
+function art(m){const leg=s=>`<g transform="scale(${s} 1)"><g class="leg"><path d="M28-4Q50-22 52 0M30 12Q56 6 53 27M22 30Q40 34 35 48"/><ellipse cx="53" cy="2" rx="7" ry="6" fill="#fff3d6"/><ellipse cx="54" cy="30" rx="7" ry="6" fill="#fff3d6"/><ellipse cx="38" cy="51" rx="12" ry="7" fill="#1d1a16"/></g></g>`,
+ eye=x=>`<ellipse cx="${x}" cy="-21" rx="6.5" ry="10" fill="#1d1a16"/><path d="M${x}-23l7-7v9z" style="fill:#fff3d6;stroke:none"/>`,
+ mouth={happy:'M-14-7Q0 9 14-7',sad:'M-10 2Q0-9 10 2',shock:'M-5-2a5 6 0 1 0 10 0a5 6 0 1 0-10 0'}[m];
+ return `<g class="ink">${leg(1)}${leg(-1)}<g class="ant"><path d="M-12-36Q-18-60-36-56M12-36Q18-60 36-56"/><circle cx="-37" cy="-56" r="5"/><circle cx="37" cy="-56" r="5"/></g><ellipse cy="10" rx="34" ry="35" fill="#e4442b"/><path d="M11-20Q46 2 29 33Q18 45 5 45Q32 16 11-20Z" style="fill:url(#hatch);stroke:none"/><path d="M0 8V44"/><circle cx="-19" cy="20" r="5"/><circle cx="17" cy="28" r="6"/><circle cx="23" cy="9" r="3"/><ellipse cy="-16" rx="29" ry="24" fill="#fff3d6"/><g class="eyes"><g class="blink">${eye(-10)}${eye(10)}</g></g><path d="${mouth}"/></g>`}
+function buddy(m,jar){$('buddy').innerHTML=`<g class="bob"><g class="nib">${art(m)}</g></g>`+(jar?'<g id="jar" class="ink"><rect x="-64" y="-66" width="128" height="128" rx="30" fill="#cfeaf2" fill-opacity=".4"/><rect x="-42" y="-78" width="84" height="14" rx="5" fill="#a87a1c"/></g>':'')}
+function caught(){buddy('sad',1);anim($('jar'),[{transform:'translateY(-220px)'},{transform:'translateY(8px)',offset:.7},{transform:'none'}],{duration:700});
+ anim($('stamp'),[{opacity:0,scale:3,rotate:'20deg'},{opacity:1,scale:1,rotate:'-9deg',offset:.2},{opacity:1,scale:1,rotate:'-9deg',offset:.8},{opacity:0,scale:.9,rotate:'-9deg'}],{duration:1700});$('buddy').scrollIntoView({behavior:calm?'auto':'smooth'})}
+$('nib').innerHTML=art('happy');let seed=0;if(!calm)setInterval(()=>$('turb').setAttribute('seed',++seed%5),170);
+addEventListener('pointermove',e=>document.querySelectorAll('.eyes').forEach(g=>g.setAttribute('transform',`translate(${(e.clientX/innerWidth-.5)*6} ${(e.clientY/innerHeight-.5)*5})`)));
+function toss(){if(calm)return;const b=document.createElement('i');b.className='ball';document.body.append(b);b.animate([{transform:'scale(2.6)',opacity:0},{transform:'scale(1) rotate(200deg)',opacity:1,offset:.25},{transform:'translate(30vw,-22vh) rotate(480deg)',offset:.6},{transform:'translate(70vw,50vh) rotate(900deg)'}],{duration:1100,easing:'ease-in'}).onfinish=()=>b.remove()}
+let AC,timer,on=Array(33).fill(false),from=null,base,val;
+function paint(){return !!cur&&(RULES.includes(cur)||!!cur[8])}
+function cell(n){n=Math.max(-8,Math.min(8,n));return Number.isInteger(n)?2*(n+8):2*(Math.floor(n)+8)+1}
+function sentence(){const out=[];for(let i=0;i<33;i++){if(!on[i])continue;let j=i;while(on[j+1])j++;
+ const a=i%2?(i-1)/2-8:i/2-8,z=j%2?(j+1)/2-8:j/2-8,l=i%2?'<':'≤',r=j%2?'<':'≤';
+ out.push(i===0&&j===32?'every number':i===j&&!(i%2)&&i>0&&i<32?`n = ${a}`:i===0?`n ${r} ${z}`:j===32?`n ${i%2?'>':'≥'} ${a}`:`${a} ${l} n ${r} ${z}`);i=j}
+ return out.join(' or ')||'nothing yet'}
+function brush(to){const lo=Math.min(from,to),hi=Math.max(from,to);on=base.map((v,i)=>i>=lo&&i<=hi?val:v);[...$('cells').children].forEach((c,i)=>c.className=on[i]?'on':'');words()}
+const at=e=>{const b=$('cells').getBoundingClientRect();return Math.max(0,Math.min(32,Math.floor((e.clientX-b.left)/b.width*33)))};
+for(let i=0;i<33;i++){const c=document.createElement('i');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',i%2?`between ${(i-1)/2-8} and ${(i+1)/2-8}`:`exactly ${i/2-8}`);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();from=i;base=on;val=!on[i];brush(i);from=null}};$('cells').append(c)}
+$('cells').onpointerdown=e=>{e.preventDefault();$('cells').setPointerCapture(e.pointerId);from=at(e);base=[...on];val=!on[from];brush(from);beep([520])};
+$('cells').onpointermove=e=>{if(from!==null)brush(at(e))};
+$('cells').onpointerup=$('cells').onpointercancel=()=>{if(from!==null)beep([700]);from=null};
+let poke=0;$('nib').onclick=()=>{const q=['Hey! That tickles.','Try me. I fit through any gap.','Zero is my favourite hiding place.','Negatives? Cosy in there.'];$('quip').firstChild.textContent=q[poke++%4];anim($('nib'),[{transform:'none'},{transform:'rotate(360deg) scale(1.3)'},{transform:'rotate(360deg)'}],{duration:600});beep([900,600,1100])};
+function beep(fs){if(S.mute)return;try{AC=AC||new AudioContext();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.08;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function graph(){const g=$('graph');g.style.display='';let s='<path d="M30 150H630M330 0V300" style="stroke:var(--line);stroke-width:2;fill:none"/><text x="338" y="20">15</text><text x="338" y="296">−15</text>';
+ [[L,'var(--blue)'],[R,'#d98200']].forEach(([f,c])=>{let d='',on=false;for(let k=0;k<=400;k++){const n=-10+k/20,v=f(n);if(Math.abs(v)<=15){d+=(on&&Math.abs(v-f(n-.05))<8?'L':'M')+X(n)+' '+(150-v*10);on=true}else on=false}s+=`<path d="${d}" style="fill:none;stroke:${c};stroke-width:5"/>`});
+ g.innerHTML=s;[...g.querySelectorAll('path')].slice(1).forEach(p=>anim(p,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1200,easing:'ease-in-out'}));
+ $('key').textContent=`Blue is the left side, orange is the right. The rule holds where blue is ${'>≥'.includes(cur[2])?'above':cur[2]==='='?'on':'below'} orange.`}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),any=a=>a[rnd(0,a.length-1)],sg=v=>v<0?String(v):'+'+v,kn=k=>(k===1?'':k===-1?'-':k)+'n';
+function endless(){let l,r,op=any(['>','<','≥','≤']);
+ if(Math.random()<.5){const p=rnd(2,7),q=rnd(1,p-1),k=rnd(-6,6),b=rnd(-9,9);l=kn(p)+sg(b);r=kn(q)+sg((p-q)*k+b)}
+ else{let a=rnd(-6,4),b=a+rnd(1,3);if(a+b===0)b++;l='n^2';r=kn(a+b)+sg(-a*b)}
+ return['Is this always true?',l,op,r,'Find where the two sides are equal. Those points are where the answer can change.','Make the two sides equal. Test a number on each side of that point.',null,'Endless',endless]}
+function mystery(){const a=rnd(-7,3),b=a+rnd(2,4),over=Math.random()<.5?(n,v)=>n>v:(n,v)=>n>=v;
+ const f=any([n=>over(n,a),n=>!over(n,a),n=>over(n,a)&&!over(n,b),n=>!over(n,a)||over(n,b)]);
+ return['Secret rule','0','=','0','You found it from evidence alone, which is how scientists test ideas.','Test far left, far right and the middle. Then close in where the colour changes.',f,'Mystery',mystery]}
+$('endless').onclick=()=>load(endless());$('mystery').onclick=()=>load(mystery());
+let q,pts,combo,left;
+function ask(){const want=Math.random()<.5;let r,n,ok;do{r=any(RULES);n=any([-10,-4,-3,-2,-1,-.5,-.25,0,.25,.5,1,1.5,2,3,4,5,9,10]);const l=parse(r[1])(n),v=parse(r[3])(n);ok=Number.isFinite(l)&&Number.isFinite(v)&&OPS[r[2]](l,v)}while(ok!==want);
+ q={r,n,ok};$('rq').textContent=`${r[1]} ${r[2]} ${r[3]}`;$('rn').textContent='n = '+n;$('pts').textContent=pts;$('combo').textContent=combo;
+ anim($('card'),[{transform:'rotateY(90deg)'},{transform:'none'}],{duration:250})}
+function rush(){pts=combo=0;left=45;$('yes').hidden=$('no').hidden=false;$('again').hidden=true;$('rmsg').textContent='';go('rush');ask();clearInterval(timer);
+ timer=setInterval(()=>{left-=.2;$('time').style.width=Math.max(0,left/.45)+'%';if(left<=0){clearInterval(timer);S.rush=Math.max(S.rush||0,pts);save();$('yes').hidden=$('no').hidden=true;$('again').hidden=false;$('rmsg').textContent=`Time! You scored ${pts}. Best: ${S.rush}.`;party()}},200)}
+function answer(a){if(left<=0)return;if(a===q.ok){combo++;pts+=Math.min(combo,5);beep([660+combo*40]);$('rmsg').textContent='Right!'}else{combo=0;left-=3;beep([180]);$('rmsg').textContent=`Not quite. ${q.r[1]} ${q.r[2]} ${q.r[3]} ${q.ok?'holds':'breaks'} when n = ${q.n}.`}ask()}
+$('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);$('rgo').onclick=$('again').onclick=rush;
+$('mute').onclick=()=>{S.mute=!S.mute;save();$('mute').textContent=S.mute?'Sound is off':'Sound is on';beep([660])};
+const H=['Hide your cage','0','=','0',null,null,()=>false,'Hide and seek',()=>H];
+const friend=secret=>['Find your friend’s cage','0','=','0','You found your friend’s hiding spot.','Test both ends and the middle, then close in where the colour changes.',n=>secret[cell(n)],'Hide and seek',()=>H];
+const plainLoad=load;load=function(r){plainLoad(r);const hide=r===H;$('patch').hidden=!hide;$('test').hidden=hide;$('line').style.display=hide?'none':'';$('attack').textContent=hide?'Hide it and pass the phone':'Release the bug';if(hide)say('Paint a secret cage. No peeking, friend!')};
+const attackRule=$('patch').onsubmit;$('patch').onsubmit=e=>{if(cur!==H)return attackRule(e);e.preventDefault();if(!on.includes(true)||!on.includes(false))return say('Leave some numbers in and some out.','no');load(friend([...on]));scrollTo(0,0)};
+$('seek').onclick=()=>load(H);
+const plainMe=me;me=function(){plainMe();const ids=Object.keys(S.best);$('jarful').innerHTML='';$('bugsay').textContent=ids.length?'Tap a bug to see where you caught it.':'Empty. Solve a rule to catch your first bug.';
+ ids.forEach((i,k)=>{$('jarful').insertAdjacentHTML('beforeend',`<svg viewBox="-70 -90 140 155" role="button" tabindex="0" aria-label="Bug from ${RULES[i][0]}" style="filter:hue-rotate(${i*47}deg);animation-delay:-${k%7/5}s">${art('happy')}${S.best[i]===1?'<path d="M-22-58L-26-86L-10-72L0-90L10-72L26-86L22-58Z" fill="#f3bd45" stroke="#1d1a16" stroke-width="4"/>':''}</svg>`);
+  const b=$('jarful').lastChild;b.onclick=b.onkeydown=()=>{$('bugsay').textContent=`Caught in: ${RULES[i][0]}.${S.best[i]===1?' It wears a crown because you got it first go.':''}`;beep([900,1200]);anim(b,[{rotate:'0deg'},{rotate:'360deg'}],{duration:500})}})};
+show(location.hash.slice(1)==='rush'?'modes':location.hash.slice(1));
+</script></body></html>
